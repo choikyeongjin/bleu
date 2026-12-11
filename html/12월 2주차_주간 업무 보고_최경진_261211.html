@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기획팀 주간보고 — 안심클라우드 · 휴대폰 분실 피해 방지</title>
+<style>
+  :root {
+    --ink: #1f2430;
+    --sub: #5b6472;
+    --line: #e3e6ec;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #2f5fd6;
+    --accent-soft: #ecf1fd;
+    --good: #1a8f5e;
+    --good-soft: #e9f7f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 20px 80px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header.doc-head { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin-bottom: 14px; }
+  .doc-category { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; }
+  h1 { margin: 6px 0 0; font-size: 23px; }
+  table.props { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 18px; background: var(--card); }
+  table.props th, table.props td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 5px 10px; text-align: left; vertical-align: top; }
+  table.props th:last-child, table.props td:last-child { border-right: none; }
+  table.props tr:last-child td, table.props tr:last-child th { border-bottom: none; }
+  table.props th { background: var(--accent-soft); color: var(--accent); font-weight: 700; width: 120px; font-size: 11.5px; }
+  h2.section-title { font-size: 16px; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+  h3.sub-title { font-size: 13.5px; margin: 14px 0 6px; color: var(--ink); }
+  .period-note { font-size: 12.5px; color: var(--sub); margin: -4px 0 8px; }
+  hr.divider { border: none; border-top: 1px solid var(--line); margin: 18px 0; }
+  .scroll { width: 100%; overflow-x: auto; }
+  table.data { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 12.5px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 4px; background: var(--card); }
+  table.data.wide { min-width: 760px; }
+  table.data th, table.data td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; word-break: keep-all; overflow-wrap: break-word; }
+  table.data th:last-child, table.data td:last-child { border-right: none; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data th { background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 11.5px; }
+  table.data tbody tr:nth-child(even) { background: #fafafb; }
+  table.data td.center, table.data th.center { text-align: center; font-size: 11.5px; white-space: nowrap; }
+  table.data td.muted { color: #a0a7b3; }
+  table.data tr.group td { background: #f1f3f7; font-weight: 700; font-size: 11.5px; color: var(--sub); }
+  table.data col.item { width: 150px; }
+  ul.plain, ol.plain { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; }
+  ul.plain li, ol.plain li { margin-bottom: 3px; }
+  .group-label { font-size: 11.5px; font-weight: 700; color: var(--accent); margin: 10px 0 2px; }
+  .week-block { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px 12px; margin-bottom: 10px; background: var(--card); }
+  .status-pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--good-soft); color: var(--good); }
+  .status-pill.done { background: var(--accent-soft); color: var(--accent); }
+  .diff-up { color: #c23b3b; font-weight: 700; }
+  .diff-down { color: #2f5fd6; font-weight: 700; }
+  table.data td.diff-cell { font-size: 11.5px; }
+  .foot-note { font-size: 11.5px; color: var(--sub); margin: 4px 0 0; }
+  a { color: var(--accent); }
+  tr.hl td { background: #fff4d6 !important; font-weight: 700; }
+  tr.hl td:first-child { border-left: 4px solid #e8a400; }
+  .sp { border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin: 0 0 14px; overflow: hidden; }
+  .sp-head { padding: 9px 14px 2px; font-size: 14px; font-weight: 700; }
+  .sp-no { display: inline-block; background: var(--ink); color: #fff; font-size: 11px; padding: 1px 8px; border-radius: 6px; margin-right: 4px; }
+  .sp-head .per { font-size: 11.5px; color: var(--sub); font-weight: 400; margin-left: 4px; }
+  .sp-goal { padding: 0 14px 8px; font-size: 12px; color: var(--sub); }
+  .st { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--good-soft); color: var(--good); }
+  .st.done { background: var(--accent-soft); color: var(--accent); }
+  table.sub { width: 100%; min-width: 560px; table-layout: fixed; border-collapse: collapse; font-size: 12.5px; border-top: 1px solid var(--line); }
+  table.sub th { text-align: left; padding: 6px 12px; font-size: 11.5px; }
+  table.sub.l th { background: var(--accent-soft); color: var(--accent); }
+  table.sub.r th { background: var(--good-soft); color: var(--good); }
+  table.sub td { vertical-align: top; padding: 7px 12px; border-top: 1px solid var(--line); word-break: keep-all; overflow-wrap: break-word; }
+  table.sub td.muted { color: #a0a7b3; }
+  .sp .scroll + .scroll table { border-top: 2px solid var(--line); }
+  .pend { color:#a0a7b3; font-style: italic; }
+  td.prov { color:#8a6d1f; }
+  .ok { color: var(--good); font-weight:700; } .ng { color:#c23b3b; font-weight:700; } .wait { color: var(--sub); font-weight:700; }
+  td.note { font-size:11.5px; color:#3d4656; line-height:1.5; }
+  tr.evt td { background:#eef3ff !important; color:#2f5fd6; font-size:10.5px; font-weight:700; white-space:normal !important; text-align:center; line-height:1.35; }
+  tr.evt td:first-child { text-align:left; font-size:11.5px; }
+  .insight { border:1px solid #d6e0fb; border-left:4px solid var(--accent); background:#f5f8fe; border-radius:8px; padding:10px 14px 8px; margin:6px 0 12px; font-size:12.5px; }
+  .insight .ttl { font-weight:700; color:var(--accent); font-size:12px; margin-bottom:4px; }
+  .insight ul { margin:0; padding-left:18px; } .insight li { margin-bottom:3px; }
+  table.mon td.center { white-space: normal; }
+  code { font-family: Consolas, monospace; font-size: 12px; background: #f1f3f7; padding: 1px 5px; border-radius: 4px; color: #3b4558; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc-head">
+    <div class="doc-category">기획팀 주간보고</div>
+    <h1>기획팀 주간보고</h1>
+  </header>
+
+  <table class="props">
+    <tbody>
+      <tr><th>이름 직급</th><td>최경진 매니저</td></tr>
+      <tr><th>보고 주간</th><td>지표 2026.12.04(금) ~ 2026.12.10(목) · 업무 지난주 11.27(금)~12.03(목) / 금주 12.04(금)~12.10(목)</td></tr>
+      <tr><th>담당 업무</th><td>안심클라우드 / 휴대폰 분실 피해 방지(폰지킴) / 서비스운영</td></tr>
+      <tr><th>KPI 목표</th><td>안심클라우드 <b>MAU 60만 · DAU 2~4만</b> · 가입 완료 대비 주소록 백업 설정률 <b>80%</b></td></tr>
+    </tbody>
+  </table>
+
+  <!-- 1 -->
+  <h2 class="section-title">1. 안심클라우드 핵심 지표</h2>
+  <div class="insight"><div class="ttl">한 줄 요약 · 안심클라우드</div><ul>
+    <li><b>사용자 소폭 증가</b> — DAU 일평균 <b>5,310명(+4.6%)</b>(목표 2만의 26.6%), 12월 누적 MAU <b>54,193명</b>(목표 60만의 9.0%)</li>
+    <li><b>주소록 설정률 하락</b> — 설정 <b>405명 → 377명(-6.9%)</b>, 가입 완료 대비 <b>5.0% → 4.7%</b>(목표 <b>80%</b>) · 가입자의 80%가 동기화 팝업에서 토글을 켜지 않음</li>
+    <li><b>SKT 가입·순증 감소</b> — SKT 가입 <b>2,837건(-26.2%)</b>, 12.07 이후 4일 연속 순감(누적 26,610 → 26,221) / LGU+ 가입 <b>4,905건(+21.9%)</b></li>
+  </ul></div>
+
+  <h3 class="sub-title">외부가입 → 주소록 설정 퍼널</h3>
+  <div class="period-note">전주 11.27(금)~12.03(목) vs 금주 12.04(금)~12.10(목) · 가입 완료 · 토글 ON = 외부가입창 GA(auth_passcloud) 이벤트 수 · 설정 = PASS_Cloud GA 사용자 수</div>
+  <div class="scroll"><table class="data"><colgroup><col style="width:27%"><col style="width:11%"><col style="width:11%"><col style="width:15%"><col></colgroup><thead><tr><th>단계</th><th class="center">전주 (7일)</th><th class="center">금주 (7일)</th><th class="center">증감</th><th>비고</th></tr></thead><tbody><tr><td>① 가입 완료 <code>서비스가입성공</code></td><td class="center">8,158</td><td class="center">7,954</td><td class="center diff-cell"><span class="diff-down">▼ 204 (-2.5%)</span></td><td class="note">외부가입창</td></tr><tr><td>② 주소록 동기화 팝업 토글 ON <code>contacts_sync_on</code></td><td class="center">1,515</td><td class="center">1,608</td><td class="center diff-cell"><span class="diff-up">▲ 93 (+6.1%)</span></td><td class="note">①→② 전환율 18.6% → 20.2%</td></tr><tr class="hl"><td>③ ★ 주소록 백업 설정 완료 <code>pass_contacts_backup</code></td><td class="center">405</td><td class="center">377</td><td class="center diff-cell"><span class="diff-down">▼ 28 (-6.9%)</span></td><td class="note">②→③ 전환율 26.7% → 23.4%</td></tr><tr class="hl"><td>가입 완료 대비 설정률 (①→③)</td><td class="center">5.0%</td><td class="center">4.7%</td><td class="center diff-cell"><span class="diff-down">▼ 0.2%p</span></td><td class="note">목표 80%</td></tr></tbody></table></div>
+  <h3 class="sub-title">일별 추이</h3>
+  <div class="period-note">12.04(금) ~ 12.10(목) · 주말(12.05 · 12.06) 포함 · 사용자 수는 GA 기준 · ★ = 목표 지표</div>
+  <div class="scroll">
+  <table class="data wide">
+    <colgroup><col class="item" style="width:190px"><col><col><col><col><col><col><col><col></colgroup>
+    <thead><tr><th>항목</th><th class="center">일평균<br><span style="font-weight:400">(7일)</span></th><th class="center">12.04<br><span style="font-weight:400">(금)</span></th><th class="center">12.05<br><span style="font-weight:400">(토)</span></th><th class="center">12.06<br><span style="font-weight:400">(일)</span></th><th class="center">12.07<br><span style="font-weight:400">(월)</span></th><th class="center">12.08<br><span style="font-weight:400">(화)</span></th><th class="center">12.09<br><span style="font-weight:400">(수)</span></th><th class="center">12.10<br><span style="font-weight:400">(목)</span></th></tr></thead><tbody><tr class="hl"><td>안심클라우드 DAU (총 사용자)</td><td class="center">5,310</td><td class="center">5,297</td><td class="center">3,452</td><td class="center">3,340</td><td class="center">6,566</td><td class="center">5,951</td><td class="center">6,155</td><td class="center">6,410</td></tr><tr class="group"><td colspan="9">전환 · 핵심 이벤트 (GA 이벤트 사용자)</td></tr><tr class="hl"><td>★ 주소록 백업 설정 완료 <code>pass_contacts_backup</code></td><td class="center">53.9</td><td class="center">68</td><td class="center">36</td><td class="center">23</td><td class="center">74</td><td class="center">55</td><td class="center">48</td><td class="center">73</td></tr><tr><td>파일 업로드 완료 <code>file_upload</code></td><td class="center">648</td><td class="center">662</td><td class="center">427</td><td class="center">372</td><td class="center">801</td><td class="center">633</td><td class="center">712</td><td class="center">929</td></tr><tr><td>자동백업 설정 완료 <code>smart_backup_set</code></td><td class="center">0.4</td><td class="center">2</td><td class="center">0</td><td class="center">0</td><td class="center">0</td><td class="center">0</td><td class="center">0</td><td class="center">1</td></tr><tr><td>분실 감지 백업 설정 <code>loss_backup_set</code></td><td class="center">0.1</td><td class="center">1</td><td class="center">0</td><td class="center">0</td><td class="center">0</td><td class="center">0</td><td class="center">0</td><td class="center">0</td></tr><tr><td>통합 클라우드 연결 <code>external_cloud_connect</code></td><td class="center">20</td><td class="center">28</td><td class="center">11</td><td class="center">10</td><td class="center">20</td><td class="center">22</td><td class="center">26</td><td class="center">23</td></tr><tr><td>공유 완료 <code>file_share_request</code></td><td class="center">19</td><td class="center">16</td><td class="center">12</td><td class="center">13</td><td class="center">25</td><td class="center">20</td><td class="center">22</td><td class="center">24</td></tr><tr class="group"><td colspan="9">유료 가입 · 해지 (오션관리자)</td></tr><tr class="hl"><td>LGU+ 당일 유료가입</td><td class="center">701</td><td class="center">546</td><td class="center">731</td><td class="center">793</td><td class="center">873</td><td class="center">654</td><td class="center">682</td><td class="center">626</td></tr><tr><td>└ LGU+ 해지 (당일+지연)</td><td class="center">436</td><td class="center">403</td><td class="center">292</td><td class="center">238</td><td class="center">537</td><td class="center">532</td><td class="center">541</td><td class="center">507</td></tr><tr><td>└ LGU+ 순증</td><td class="center">265</td><td class="center">143</td><td class="center">439</td><td class="center">555</td><td class="center">336</td><td class="center">122</td><td class="center">141</td><td class="center">119</td></tr><tr><td>LGU+ 유료 누적</td><td class="center">—</td><td class="center">31,983</td><td class="center">32,422</td><td class="center">32,977</td><td class="center">33,313</td><td class="center">33,435</td><td class="center">33,576</td><td class="center">33,695</td></tr><tr class="hl"><td>SKT 당일 유료가입</td><td class="center">405</td><td class="center">483</td><td class="center">436</td><td class="center">433</td><td class="center">464</td><td class="center">396</td><td class="center">306</td><td class="center">319</td></tr><tr><td>└ SKT 해지 (당일+지연)</td><td class="center">356</td><td class="center">277</td><td class="center">197</td><td class="center">142</td><td class="center">578</td><td class="center">535</td><td class="center">425</td><td class="center">336</td></tr><tr><td>└ SKT 순증</td><td class="center">50</td><td class="center">206</td><td class="center">239</td><td class="center">291</td><td class="center">-114</td><td class="center">-139</td><td class="center">-119</td><td class="center">-17</td></tr><tr><td>SKT 유료 누적</td><td class="center">—</td><td class="center">26,080</td><td class="center">26,319</td><td class="center">26,610</td><td class="center">26,496</td><td class="center">26,357</td><td class="center">26,238</td><td class="center">26,221</td></tr></tbody></table></div><p class="foot-note">DAU와 주중(12.04 · 12.07~12.10) 지표는 일일 업무 보고 시트 값, 주말(12.05 · 12.06)은 GA · 오션관리자에서 직접 집계했습니다.</p><h3 class="sub-title">주간 비교: 사용자 · 이벤트 · 가입</h3><div class="period-note">전주 11.27(금)~12.03(목) vs 금주 12.04(금)~12.10(목) · 양주 모두 주말 포함 7일 · 일별 값의 합계</div><div class="scroll"><table class="data"><colgroup><col style="width:27%"><col style="width:11%"><col style="width:11%"><col style="width:15%"><col></colgroup><thead><tr><th>항목</th><th class="center">전주 (7일)</th><th class="center">금주 (7일)</th><th class="center">증감</th><th>비고</th></tr></thead><tbody><tr class="hl"><td>DAU 합계 (일별 총 사용자)</td><td class="center">35,527</td><td class="center">37,171</td><td class="center diff-cell"><span class="diff-up">▲ 1,644 (+4.6%)</span></td><td class="note">일평균 5,075 → 5,310</td></tr><tr class="hl"><td>★ 주소록 백업 설정 완료</td><td class="center">405</td><td class="center">377</td><td class="center diff-cell"><span class="diff-down">▼ 28 (-6.9%)</span></td><td class="note">12.04 68명 → 12.06 23명, 12.07 74명</td></tr><tr><td>파일 업로드 완료</td><td class="center">3,984</td><td class="center">4,536</td><td class="center diff-cell"><span class="diff-up">▲ 552 (+13.9%)</span></td><td class="note"></td></tr><tr><td>자동백업 설정 완료</td><td class="center">7</td><td class="center">3</td><td class="center diff-cell"><span class="diff-down">▼ 4 (-57.1%)</span></td><td class="note"></td></tr><tr><td>분실 감지 백업 설정</td><td class="center">2</td><td class="center">1</td><td class="center diff-cell"><span class="diff-down">▼ 1 (-50.0%)</span></td><td class="note">12.04 1명</td></tr><tr><td>통합 클라우드 연결</td><td class="center">119</td><td class="center">140</td><td class="center diff-cell"><span class="diff-up">▲ 21 (+17.6%)</span></td><td class="note"></td></tr><tr><td>공유 완료</td><td class="center">143</td><td class="center">132</td><td class="center diff-cell"><span class="diff-down">▼ 11 (-7.7%)</span></td><td class="note"></td></tr><tr class="hl"><td>LGU+ 당일 유료가입</td><td class="center">4,024</td><td class="center">4,905</td><td class="center diff-cell"><span class="diff-up">▲ 881 (+21.9%)</span></td><td class="note">순증 1,226 → 1,855명</td></tr><tr><td>SKT 당일 유료가입</td><td class="center">3,846</td><td class="center">2,837</td><td class="center diff-cell"><span class="diff-down">▼ 1,009 (-26.2%)</span></td><td class="note">순증 1,625 → 347명</td></tr></tbody></table></div><h3 class="sub-title">페이지 및 경로: 전체 화면 방문 (조회수)</h3><div class="period-note">전주 11.27(금)~12.03(목) vs 금주 12.04(금)~12.10(목) · 7일 · 조회수 상위 화면</div><div class="scroll"><table class="data"><colgroup><col style="width:27%"><col style="width:11%"><col style="width:11%"><col style="width:15%"><col></colgroup><thead><tr><th>화면</th><th class="center">전주 (7일)</th><th class="center">금주 (7일)</th><th class="center">증감</th><th>비고</th></tr></thead><tbody><tr><td>PASS 가입 소개 (/view/upass/upassfreejoinintro)</td><td class="center">26,531</td><td class="center">27,451</td><td class="center diff-cell"><span class="diff-up">▲ 920 (+3.5%)</span></td><td class="note"></td></tr><tr class="hl"><td>홈 (/view/home)</td><td class="center">9,358</td><td class="center">9,986</td><td class="center diff-cell"><span class="diff-up">▲ 628 (+6.7%)</span></td><td class="note"></td></tr><tr class="hl"><td>★ 업로드 (/view/cloud/passupload)</td><td class="center">7,359</td><td class="center">8,161</td><td class="center diff-cell"><span class="diff-up">▲ 802 (+10.9%)</span></td><td class="note"></td></tr><tr><td>클라우드 목록 (/view/cloud/webhard)</td><td class="center">6,903</td><td class="center">7,571</td><td class="center diff-cell"><span class="diff-up">▲ 668 (+9.7%)</span></td><td class="note"></td></tr><tr><td>해지 (/view/web/bye)</td><td class="center">2,686</td><td class="center">2,988</td><td class="center diff-cell"><span class="diff-up">▲ 302 (+11.2%)</span></td><td class="note"></td></tr><tr><td>가입 소개 (/view/upass/UpassJoinIntro)</td><td class="center">1,514</td><td class="center">1,528</td><td class="center diff-cell"><span class="diff-up">▲ 14 (+0.9%)</span></td><td class="note"></td></tr><tr><td>환불 (/view/web/refund)</td><td class="center">567</td><td class="center">680</td><td class="center diff-cell"><span class="diff-up">▲ 113 (+19.9%)</span></td><td class="note"></td></tr><tr><td>마이페이지 (/view/mypage)</td><td class="center">548</td><td class="center">479</td><td class="center diff-cell"><span class="diff-down">▼ 69 (-12.6%)</span></td><td class="note"></td></tr><tr><td>주소록 설정 (/view/setting/contacts)</td><td class="center">506</td><td class="center">475</td><td class="center diff-cell"><span class="diff-down">▼ 31 (-6.1%)</span></td><td class="note"></td></tr><tr><td>설정 (/view/setting)</td><td class="center">394</td><td class="center">337</td><td class="center diff-cell"><span class="diff-down">▼ 57 (-14.5%)</span></td><td class="note"></td></tr><tr><td>공유 내역 (/view/share)</td><td class="center">344</td><td class="center">365</td><td class="center diff-cell"><span class="diff-up">▲ 21 (+6.1%)</span></td><td class="note"></td></tr></tbody></table></div><hr class="divider"><!-- 2 -->
+  <h2 class="section-title">2. 휴대폰 분실 피해 방지(폰지킴) 핵심 지표</h2>
+  <div class="insight"><div class="ttl">한 줄 요약 · 폰지킴</div><ul>
+    <li><b>가입 감소</b> — 유료 가입 <b>474건(-39.2%)</b>, 주말 12.05~06 247건 집중 · 순증 248명, 누적 <b>2,896명</b></li>
+    <li><b>앱 다운로드 낮음</b> — Android 신규 설치 12.04~12.08 5일 19건(전주 7일 26건)</li>
+    <li><b>목표 지표 미미</b> — 보호앱 설정 1건 · 가족 설정 1건(평일 5일 기준)</li>
+  </ul></div>
+
+  <h3 class="sub-title">일별 추이</h3>
+  <div class="period-note">12.04(금) ~ 12.10(목) · 주말 포함 · 앱 다운로드 = Play Console(Android, 12.09~10 미반영) · 보호앱·가족 설정은 일일 업무 보고 시트 값(주말 집계 없음)</div>
+  <div class="scroll">
+  <table class="data wide">
+    <colgroup><col class="item" style="width:190px"><col><col><col><col><col><col><col><col></colgroup>
+    <thead><tr><th>항목</th><th class="center">일평균<br><span style="font-weight:400">(7일)</span></th><th class="center">12.04<br><span style="font-weight:400">(금)</span></th><th class="center">12.05<br><span style="font-weight:400">(토)</span></th><th class="center">12.06<br><span style="font-weight:400">(일)</span></th><th class="center">12.07<br><span style="font-weight:400">(월)</span></th><th class="center">12.08<br><span style="font-weight:400">(화)</span></th><th class="center">12.09<br><span style="font-weight:400">(수)</span></th><th class="center">12.10<br><span style="font-weight:400">(목)</span></th></tr></thead><tbody><tr><td>앱 다운로드 (Play Console)</td><td class="center">3.8<br><span class="muted">(5일)</span></td><td class="center">2</td><td class="center">3</td><td class="center">7</td><td class="center">5</td><td class="center">2</td><td class="center"><span class="muted">미반영</span></td><td class="center"><span class="muted">미반영</span></td></tr><tr class="hl"><td>앱 가입 (유료, LGU+)</td><td class="center">68</td><td class="center">42</td><td class="center">89</td><td class="center">158</td><td class="center">45</td><td class="center">53</td><td class="center">32</td><td class="center">55</td></tr><tr><td>└ 해지 (당일+지연)</td><td class="center">32</td><td class="center">25</td><td class="center">27</td><td class="center">28</td><td class="center">38</td><td class="center">34</td><td class="center">38</td><td class="center">36</td></tr><tr><td>└ 순증</td><td class="center">35</td><td class="center">17</td><td class="center">62</td><td class="center">130</td><td class="center">7</td><td class="center">19</td><td class="center">-6</td><td class="center">19</td></tr><tr><td>유료 누적</td><td class="center">—</td><td class="center">2,665</td><td class="center">2,727</td><td class="center">2,857</td><td class="center">2,864</td><td class="center">2,883</td><td class="center">2,877</td><td class="center">2,896</td></tr><tr><td>보호앱 설정 <code>device_blockapp_alllock_click</code></td><td class="center">0.2<br><span class="muted">(5일)</span></td><td class="center">0</td><td class="center">—</td><td class="center">—</td><td class="center">0</td><td class="center">1</td><td class="center">0</td><td class="center">0</td></tr><tr><td>가족 설정 <code>family_invite_send</code></td><td class="center">0.2<br><span class="muted">(5일)</span></td><td class="center">0</td><td class="center">—</td><td class="center">—</td><td class="center">0</td><td class="center">0</td><td class="center">0</td><td class="center">1</td></tr></tbody></table></div><h3 class="sub-title">주간 비교: 가입 · 해지 · 측정 지표</h3><div class="period-note">전주 11.27(금)~12.03(목) vs 금주 12.04(금)~12.10(목) · 7일</div><div class="scroll"><table class="data"><colgroup><col style="width:27%"><col style="width:11%"><col style="width:11%"><col style="width:15%"><col></colgroup><thead><tr><th>항목</th><th class="center">전주 (7일)</th><th class="center">금주 (7일)</th><th class="center">증감</th><th>비고</th></tr></thead><tbody><tr class="hl"><td>앱 가입 (유료)</td><td class="center">779</td><td class="center">474</td><td class="center diff-cell"><span class="diff-down">▼ 305 (-39.2%)</span></td><td class="note">누적 2,896</td></tr><tr><td>해지 (당일+지연)</td><td class="center">298</td><td class="center">226</td><td class="center diff-cell"><span class="diff-down">▼ 72 (-24.2%)</span></td><td class="note"></td></tr><tr><td>순증</td><td class="center">481</td><td class="center">248</td><td class="center diff-cell"><span class="diff-down">▼ 233 (-48.4%)</span></td><td class="note">누적 2,648 → 2,896명</td></tr><tr><td>앱 다운로드 (Android)</td><td class="center">26</td><td class="center">19</td><td class="center diff-cell"><span class="diff-down">▼ 7 (-26.9%)</span></td><td class="note">금주 5일(12.04~08) 기준</td></tr><tr><td>보호앱 설정</td><td class="center">0</td><td class="center">1</td><td class="center diff-cell"><span class="diff-up">▲ 1</span></td><td class="note">12.08 (시트 기준)</td></tr><tr><td>가족 설정</td><td class="center">0</td><td class="center">1</td><td class="center diff-cell"><span class="diff-up">▲ 1</span></td><td class="note">12.10 (시트 기준)</td></tr></tbody></table></div><hr class="divider"><!-- 3 -->
+  <h2 class="section-title">3. 업무 시간 배분</h2>
+  <div class="period-note">12.04(금) ~ 12.10(목) · 근무 5일(40시간) · JIRA · 일일 업무 보고 기록 기준 추정</div>
+  <table class="data">
+    <colgroup><col style="width:22%"><col style="width:12%"><col style="width:10%"><col></colgroup>
+    <thead><tr><th>구분</th><th class="center">시간</th><th class="center">비중</th><th>주요 업무</th></tr></thead>
+    <tbody>
+      <tr><td>서비스 개선 (스프린트)</td><td class="center">16시간</td><td class="center">40.0%</td><td>주소록 동기화 로직 수정 · 퍼널 분석 · 특약 보험 화면기획서 · 공동 프로모션 초안 · 개인정보처리방침 공지</td></tr>
+      <tr><td>서비스 구축 (프로젝트)</td><td class="center">8시간</td><td class="center">20.0%</td><td>폰지킴 SKT 가입/해지 테스트 · SKT 빌레터 맞춤추천 · 서비스 오픈 대응</td></tr>
+      <tr><td>서비스 운영</td><td class="center">12시간</td><td class="center">30.0%</td><td>약관 업데이트 확인 · 청약철회 대응 · 웹하드 정산 · SKT PASS 3.13.21 풀 테스트 · 운영 요청</td></tr>
+      <tr><td>사내 업무</td><td class="center">4시간</td><td class="center">10.0%</td><td>주간보고 · 일일 업무 보고</td></tr>
+      <tr><td>합계</td><td class="center">40시간</td><td class="center">100%</td><td>연차 없음</td></tr>
+    </tbody>
+  </table>
+  <hr class="divider"><!-- 4 -->
+  <h2 class="section-title">4. 스프린트별 지난주 성과 · 금주 계획</h2>
+  <div class="period-note">지난주 업무 11.27(금)~12.03(목) · 금주 12.04(금)~12.10(목, JIRA) · 데이터는 위 1~2장(12.04~12.10) 기준 · 일정은 JIRA 기한</div><div class="sp-wrap"><div class="sp">
+    <div class="sp-head"><span class="sp-no">SP2</span> 오피스도우미 12월 배포 <span class="st">진행</span> <span class="per">~ 12.16</span></div>
+    <div class="sp-goal">유입 DAU <b>19,000 → 40,000</b></div>
+    <div class="scroll"><table class="sub l"><thead><tr><th style="width:42%">지난주 업무 (11.27~12.03)</th><th style="width:16%">JIRA</th><th>봐야 하는 데이터</th></tr></thead><tbody>
+      <tr><td>검수 QA <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-983" target="_blank">983</a> <span class="st done">완료</span></td><td>—</td><td>—</td></tr>
+      <tr><td>개인정보처리방침 · 고지 작성 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-977" target="_blank">977</a></td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
+    <div class="scroll"><table class="sub r"><thead><tr><th style="width:42%">금주 계획 · 진행 (12.04~12.10)</th><th>목표 · 핵심 지표</th><th style="width:16%">일정 · 상태</th></tr></thead><tbody>
+      <tr><td>개인정보처리방침 수정 건 공지 · 작성(자동 저장 기능) <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-977" target="_blank">977</a></td><td>—</td><td>12.16</td></tr>
+      <tr><td>상용 QA <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-984" target="_blank">984</a></td><td>DAU 일평균 5,310 (목표 40,000의 13.3%)</td><td>12.23</td></tr>
+      <tr><td>12월 배포 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-181" target="_blank">181</a> (50%)</td><td>—</td><td>12.16</td></tr>
+    </tbody></table></div>
+  </div>
+<div class="sp">
+    <div class="sp-head"><span class="sp-no">SP3</span> 폴라리스 스마트 스캐너 <span class="st">진행</span> <span class="per">2027 1분기</span></div>
+    <div class="sp-goal">스캐너 이용자 전환</div>
+    <div class="scroll"><table class="sub l"><thead><tr><th style="width:42%">지난주 업무 (11.27~12.03)</th><th style="width:16%">JIRA</th><th>봐야 하는 데이터</th></tr></thead><tbody>
+      <tr><td>3사 미팅 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1275" target="_blank">1275</a> <span class="st done">완료</span></td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
+    <div class="scroll"><table class="sub r"><thead><tr><th style="width:42%">금주 계획 · 진행 (12.04~12.10)</th><th>목표 · 핵심 지표</th><th style="width:16%">일정 · 상태</th></tr></thead><tbody>
+      <tr><td>스마트 스캐너 연계 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-617" target="_blank">617</a></td><td>—</td><td>2027.03.31</td></tr>
+    </tbody></table></div>
+  </div>
+<div class="sp">
+    <div class="sp-head"><span class="sp-no">SP4</span> 오피스도우미 공동 프로모션 <span class="st">진행</span> <span class="per">~ 12.10</span></div>
+    <div class="sp-goal">공동 프로모션 기획</div>
+    <div class="scroll"><table class="sub l"><thead><tr><th style="width:42%">지난주 업무 (11.27~12.03)</th><th style="width:16%">JIRA</th><th>봐야 하는 데이터</th></tr></thead><tbody>
+      <tr><td>공동 프로모션 초안 기획 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-750" target="_blank">750</a></td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
+    <div class="scroll"><table class="sub r"><thead><tr><th style="width:42%">금주 계획 · 진행 (12.04~12.10)</th><th>목표 · 핵심 지표</th><th style="width:16%">일정 · 상태</th></tr></thead><tbody>
+      <tr><td>공동 프로모션 초안 작성 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-750" target="_blank">750</a></td><td>—</td><td>12.10</td></tr>
+    </tbody></table></div>
+  </div>
+<div class="sp">
+    <div class="sp-head"><span class="sp-no">SP5</span> 특약 보험(DB손해보험) <span class="st">진행</span> <span class="per">12.14 오픈 예정</span></div>
+    <div class="sp-goal">데이터 소실 대비</div>
+    <div class="scroll"><table class="sub l"><thead><tr><th style="width:42%">지난주 업무 (11.27~12.03)</th><th style="width:16%">JIRA</th><th>봐야 하는 데이터</th></tr></thead><tbody>
+      <tr><td>DB손해보험 계약 추진 · 추진 기획 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-402" target="_blank">402</a></td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
+    <div class="scroll"><table class="sub r"><thead><tr><th style="width:42%">금주 계획 · 진행 (12.04~12.10)</th><th>목표 · 핵심 지표</th><th style="width:16%">일정 · 상태</th></tr></thead><tbody>
+      <tr><td>DB손해보험 미팅 · 화면기획서 업데이트 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-402" target="_blank">402</a></td><td>—</td><td>12.14 오픈 예정</td></tr>
+    </tbody></table></div>
+  </div>
+<div class="sp">
+    <div class="sp-head"><span class="sp-no">SP7</span> LGU+ 개인정보 제3자 제공 동의 약관 <span class="st done">완료</span> <span class="per">~ 12.04</span></div>
+    <div class="sp-goal">약관 일치 · 재동의 안내</div>
+    <div class="scroll"><table class="sub l"><thead><tr><th style="width:42%">지난주 업무 (11.27~12.03)</th><th style="width:16%">JIRA</th><th>봐야 하는 데이터</th></tr></thead><tbody>
+      <tr><td>폰지킴 약관 재검토 · 개발 전달 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1307" target="_blank">1307</a> <span class="st done">완료</span></td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
+    <div class="scroll"><table class="sub r"><thead><tr><th style="width:42%">금주 계획 · 진행 (12.04~12.10)</th><th>목표 · 핵심 지표</th><th style="width:16%">일정 · 상태</th></tr></thead><tbody>
+      <tr><td>폰지킴 LGU+ 및 MVNO 약관 수정 · 반영 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1159" target="_blank">1159</a> <span class="st done">완료</span></td><td>—</td><td>12.07 완료</td></tr>
+    </tbody></table></div>
+  </div>
+<div class="sp">
+    <div class="sp-head"><span class="sp-no">SP9</span> 외부가입 완료 후 주소록 동기화 <span class="st done">상용 반영 · 모니터링</span> <span class="per">~ 12.10</span></div>
+    <div class="sp-goal">★ 가입 완료 대비 주소록 백업 설정률 <b>80%</b> (현재 4.7%) · 미사용 고객 활성화</div>
+    <div class="scroll"><table class="sub l"><thead><tr><th style="width:42%">지난주 업무 (11.27~12.03)</th><th style="width:16%">JIRA</th><th>봐야 하는 데이터</th></tr></thead><tbody>
+      <tr><td>외부가입 완료 시 주소록 동기화 기능 활성화 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1355" target="_blank">1355</a></td><td>—</td><td>—</td></tr>
+      <tr><td>안심클라우드 기획 로직 일부 수정 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1369" target="_blank">1369</a></td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
+    <div class="scroll"><table class="sub r"><thead><tr><th style="width:42%">금주 계획 · 진행 (12.04~12.10)</th><th>목표 · 핵심 지표</th><th style="width:16%">일정 · 상태</th></tr></thead><tbody>
+      <tr><td>외부가입 → 주소록 설정 퍼널 확인 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1421" target="_blank">1421</a> <span class="st done">완료</span></td><td>가입 7,954 → 토글 1,608 → 설정 377명</td><td>12.08 완료</td></tr>
+      <tr><td>안심클라우드 로직 일부 수정 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1369" target="_blank">1369</a> <span class="st done">완료</span></td><td>—</td><td>12.10 완료</td></tr>
+      <tr><td>외부가입 완료 시 주소록 동기화 기능 활성화 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1355" target="_blank">1355</a> <span class="st done">완료</span></td><td>★ 주소록 백업 일 68 · 74 · 55 · 48 · 73명(12.04 · 07~10)</td><td>12.11 종료</td></tr>
+    </tbody></table></div>
+  </div>
+<div class="sp">
+    <div class="sp-head"><span class="sp-no">방미통위</span> 통신사 자료 제출 대응 <span class="st done">완료</span> <span class="per">~ 12.07</span></div>
+    <div class="sp-goal">약관 · 해지 관련 요구 자료 제출</div>
+    <div class="scroll"><table class="sub l"><thead><tr><th style="width:42%">지난주 업무 (11.27~12.03)</th><th style="width:16%">JIRA</th><th>봐야 하는 데이터</th></tr></thead><tbody>
+      <tr><td>SKT 자료 수정 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1309" target="_blank">1309</a> <span class="st done">완료</span></td><td>—</td><td>—</td></tr>
+      <tr><td>청약철회 대응 LGU+ <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1286" target="_blank">1286</a> · SKT <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1287" target="_blank">1287</a></td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
+    <div class="scroll"><table class="sub r"><thead><tr><th style="width:42%">금주 계획 · 진행 (12.04~12.10)</th><th>목표 · 핵심 지표</th><th style="width:16%">일정 · 상태</th></tr></thead><tbody>
+      <tr><td>청약철회 대응 LGU+ <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1286" target="_blank">1286</a> · SKT <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1287" target="_blank">1287</a> <span class="st done">완료</span></td><td>—</td><td>12.07 완료</td></tr>
+      <tr><td>LGU+ · SKT 약관 업데이트 확인 (안심클라우드 · 폰지킴)</td><td>—</td><td>12.07 완료</td></tr>
+    </tbody></table></div>
+  </div>
+<div class="sp">
+    <div class="sp-head"><span class="sp-no">PRJ</span> 폰지킴 SKT 구축 <span class="st">진행</span> <span class="per">~ 12.11</span></div>
+    <div class="sp-goal">SKT 12월 출시 · 보호앱 설정 · 앱 가입</div>
+    <div class="scroll"><table class="sub l"><thead><tr><th style="width:42%">지난주 업무 (11.27~12.03)</th><th style="width:16%">JIRA</th><th>봐야 하는 데이터</th></tr></thead><tbody>
+      <tr><td>오션블루 가입완료 문자 문구 작성 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-763" target="_blank">763</a> <span class="st done">완료</span></td><td>—</td><td>—</td></tr>
+      <tr><td>SKT 빌레터 맞춤추천 · 해지테스트 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1329" target="_blank">1329</a> · <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-587" target="_blank">587</a></td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
+    <div class="scroll"><table class="sub r"><thead><tr><th style="width:42%">금주 계획 · 진행 (12.04~12.10)</th><th>목표 · 핵심 지표</th><th style="width:16%">일정 · 상태</th></tr></thead><tbody>
+      <tr><td>해지테스트 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-587" target="_blank">587</a> <span class="st done">완료</span></td><td>—</td><td>12.08 완료</td></tr>
+      <tr><td>SKT 빌레터 맞춤추천 배포 후 메일 회신 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1329" target="_blank">1329</a> <span class="st done">완료</span></td><td>—</td><td>12.10 완료</td></tr>
+      <tr><td>서비스 오픈 대응 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-339" target="_blank">339</a> <span class="st done">완료</span></td><td>—</td><td>12.10 완료</td></tr>
+      <tr><td>SKT 가입/해지 테스트 · 빌레터 맞춤추천 가입/해지 테스트</td><td>폰지킴 앱 가입 474건 · 누적 2,896명</td><td>12.08 · 12.10</td></tr>
+    </tbody></table></div>
+  </div>
+<div class="sp">
+    <div class="sp-head"><span class="sp-no">운영</span> 서비스 운영 <span class="st">상시</span> <span class="per">상시</span></div>
+    <div class="sp-goal">통신사 요청 대응</div>
+    <div class="scroll"><table class="sub l"><thead><tr><th style="width:42%">지난주 업무 (11.27~12.03)</th><th style="width:16%">JIRA</th><th>봐야 하는 데이터</th></tr></thead><tbody>
+      <tr><td>타사 출시 현황 · 가입자 전달 11월 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-843" target="_blank">843</a></td><td>—</td><td>—</td></tr>
+      <tr><td>11월 웹하드 정산 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-867" target="_blank">867</a></td><td>—</td><td>—</td></tr>
+    </tbody></table></div>
+    <div class="scroll"><table class="sub r"><thead><tr><th style="width:42%">금주 계획 · 진행 (12.04~12.10)</th><th>목표 · 핵심 지표</th><th style="width:16%">일정 · 상태</th></tr></thead><tbody>
+      <tr><td>타사 출시 현황 · 가입자 전달 11월 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-843" target="_blank">843</a> <span class="st done">완료</span></td><td>—</td><td>12.07 완료</td></tr>
+      <tr><td>11월 웹하드 정산 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-867" target="_blank">867</a> <span class="st done">완료</span></td><td>—</td><td>12.07 완료</td></tr>
+      <tr><td>LGU+ 박성훈 책임 요구사항 메일 검토 · 회신 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-685" target="_blank">685</a> <span class="st done">완료</span></td><td>—</td><td>12.09 완료</td></tr>
+      <tr><td>SKT PASS 3.13.21 풀 테스트 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-648" target="_blank">648</a> <span class="st done">완료</span></td><td>—</td><td>12.10 완료</td></tr>
+      <tr><td>운영 요청 대응 · 아톤 권기석 팀장 ([PASS] 제휴 웹페이지 행태정보 처리현황 확인 요청)</td><td>—</td><td>12.09 접수</td></tr>
+      <tr><td>관리자 페이지 사용 이력 검토 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1460" target="_blank">1460</a></td><td>—</td><td>12.11</td></tr>
+      <tr><td>유료가입자 현황 공유 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1116" target="_blank">1116</a> (매주 영업일 첫날)</td><td>LGU+ 33,695 · SKT 26,221 (12.10)</td><td>12.14</td></tr>
+      <tr><td>12월 월간 문자 발송 <a href="https://oceanbleu-no1.atlassian.net/browse/OCEANALL-1161" target="_blank">1161</a></td><td>—</td><td>12.18</td></tr>
+    </tbody></table></div>
+  </div>
+</div>  <hr class="divider">
+
+  <!-- 5 -->
+  <h2 class="section-title">5. 종료 스프린트 목표 달성 점검 (모니터링)</h2>
+  <div class="period-note">스프린트 종료 후 KR 달성 여부 · 이번 주(12.04~12.10) 데이터 기준 · 목표값이 정해지지 않은 지표는 방향만 표시</div>
+  <div class="scroll">
+  <table class="data mon">
+    <colgroup><col style="width:26%"><col style="width:24%"><col><col><col style="width:12%"></colgroup>
+    <thead><tr><th>스프린트 (종료)</th><th>KR</th><th class="center">목표</th><th class="center">현재 · 달성률</th><th class="center">판정</th></tr></thead>
+    <tbody>
+      <tr><td>안심클라우드 KPI</td><td>MAU (12월 누적, 12.01~12.10)</td><td class="center">60만</td><td class="center">54,193 (9.0%)</td><td class="center"><span class="muted">집계 중</span></td></tr>
+      <tr><td>외부 가입 완료 후 주소록 동기화 (12.10)</td><td>★ 주소록 백업 설정률</td><td class="center">80%</td><td class="center">4.7% (377명 ÷ 7,954건)</td><td class="center"><span class="ng">미달</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p class="foot-note">출처: 구글 시트 일일 업무 보고, GA4(PASS_Cloud · auth_passcloud · 폰지킴), 오션관리자, Play Console(Android, 12.09~12.10 미반영), JIRA. 가입 완료는 외부가입창 서비스가입성공 이벤트 수, 설정은 PASS_Cloud 사용자 수로 속성이 달라 사용자 단위 추적이 아닌 같은 기간 숫자의 비율입니다. MAU는 시트 기준 12월 누적이며 시간 배분은 추정치입니다.</p>
+</div>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기획팀 주간보고 — 안심클라우드 · 휴대폰 분실 피해 방지</title>
+<style>
+  :root {
+    --ink: #1f2430;
+    --sub: #5b6472;
+    --line: #e3e6ec;
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --accent: #2f5fd6;
+    --accent-soft: #ecf1fd;
+    --good: #1a8f5e;
+    --good-soft: #e9f7f0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 32px 20px 80px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Malgun Gothic", "맑은 고딕", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  header.doc-head { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 22px; margin-bottom: 14px; }
+  .doc-category { font-size: 12px; font-weight: 700; color: var(--accent); letter-spacing: 0.06em; }
+  h1 { margin: 6px 0 0; font-size: 23px; }
+  table.props { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 12.5px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 18px; background: var(--card); }
+  table.props th, table.props td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 5px 10px; text-align: left; vertical-align: top; }
+  table.props th:last-child, table.props td:last-child { border-right: none; }
+  table.props tr:last-child td, table.props tr:last-child th { border-bottom: none; }
+  table.props th { background: var(--accent-soft); color: var(--accent); font-weight: 700; width: 120px; font-size: 11.5px; }
+  h2.section-title { font-size: 16px; margin: 26px 0 10px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }
+  h3.sub-title { font-size: 13.5px; margin: 14px 0 6px; color: var(--ink); }
+  .period-note { font-size: 12.5px; color: var(--sub); margin: -4px 0 8px; }
+  hr.divider { border: none; border-top: 1px solid var(--line); margin: 18px 0; }
+  .scroll { width: 100%; overflow-x: auto; }
+  table.data { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 12.5px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-top: 4px; background: var(--card); }
+  table.data.wide { min-width: 760px; }
+  table.data th, table.data td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; word-break: keep-all; overflow-wrap: break-word; }
+  table.data th:last-child, table.data td:last-child { border-right: none; }
+  table.data tr:last-child td { border-bottom: none; }
+  table.data th { background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: 11.5px; }
+  table.data tbody tr:nth-child(even) { background: #fafafb; }
+  table.data td.center, table.data th.center { text-align: center; font-size: 11.5px; white-space: nowrap; }
+  table.data td.muted { color: #a0a7b3; }
+  table.data tr.group td { background: #f1f3f7; font-weight: 700; font-size: 11.5px; color: var(--sub); }
+  table.data col.item { width: 150px; }
+  ul.plain, ol.plain { margin: 4px 0 0; padding-left: 18px; font-size: 12.5px; }
+  ul.plain li, ol.plain li { margin-bottom: 3px; }
+  .group-label { font-size: 11.5px; font-weight: 700; color: var(--accent); margin: 10px 0 2px; }
+  .week-block { border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px 12px; margin-bottom: 10px; background: var(--card); }
+  .status-pill { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; background: var(--good-soft); color: var(--good); }
+  .status-pill.done { background: var(--accent-soft); color: var(--accent); }
+  .diff-up { color: #c23b3b; font-weight: 700; }
+  .diff-down { color: #2f5fd6; font-weight: 700; }
+  table.data td.diff-cell { font-size: 11.5px; }
+  .foot-note { font-size: 11.5px; color: var(--sub); margin: 4px 0 0; }
+  a { color: var(--accent); }
+  tr.hl td { background: #fff4d6 !important; font-weight: 700; }
+  tr.hl td:first-child { border-left: 4px solid #e8a400; }
+  .sp { border: 1px solid var(--line); border-radius: 10px; background: var(--card); margin: 0 0 14px; overflow: hidden; }
+  .sp-head { padding: 9px 14px 2px; font-size: 14px; font-weight: 700; }
+  .sp-no { display: inline-block; background: var(--ink); color: #fff; font-size: 11px; padding: 1px 8px; border-radius: 6px; margin-right: 4px; }
+  .sp-head .per { font-size: 11.5px; color: var(--sub); font-weight: 400; margin-left: 4px; }
+  .sp-goal { padding: 0 14px 8px; font-size: 12px; color: var(--sub); }
+  .st { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--good-soft); color: var(--good); }
+  .st.done { background: var(--accent-soft); color: var(--accent); }
+  table.sub { width: 100%; min-width: 560px; table-layout: fixed; border-collapse: collapse; font-size: 12.5px; border-top: 1px solid var(--line); }
+  table.sub th { text-align: left; padding: 6px 12px; font-size: 11.5px; }
+  table.sub.l th { background: var(--accent-soft); color: var(--accent); }
+  table.sub.r th { background: var(--good-soft); color: var(--good); }
+  table.sub td { vertical-align: top; padding: 7px 12px; border-top: 1px solid var(--line); word-break: keep-all; overflow-wrap: break-word; }
+  table.sub td.muted { color: #a0a7b3; }
+  .sp .scroll + .scroll table { border-top: 2px solid var(--line); }
+  .pend { color:#a0a7b3; font-style: italic; }
+  td.prov { color:#8a6d1f; }
+  .ok { color: var(--good); font-weight:700; } .ng { color:#c23b3b; font-weight:700; } .wait { color: var(--sub); font-weight:700; }
+  td.note { font-size:11.5px; color:#3d4656; line-height:1.5; }
+  tr.evt td { background:#eef3ff !important; color:#2f5fd6; font-size:10.5px; font-weight:700; white-space:normal !important; text-align:center; line-height:1.35; }
+  tr.evt td:first-child { text-align:left; font-size:11.5px; }
+  .insight { border:1px solid #d6e0fb; border-left:4px solid var(--accent); background:#f5f8fe; border-radius:8px; padding:10px 14px 8px; margin:6px 0 12px; font-size:12.5px; }
+  .insight .ttl { font-weight:700; color:var(--accent); font-size:12px; margin-bottom:4px; }
+  .insight ul { margin:0; padding-left:18px; } .insight li { margin-bottom:3px; }
+  table.mon td.center { white-space: normal; }
+  code { font-family: Consolas, monospace; font-size: 12px; background: #f1f3f7; padding: 1px 5px; border-radius: 4px; color: #3b4558; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc-head">
+    <div class="doc-category">기획팀 주간보고</div>
+    <h1>기획팀 주간보고</h1>
+  </header>
+
+  <table class="props">
+    <tbody>
+      <tr><th>이름 직급</th><td>최경진 매니저</td></tr>
+      <tr><th>보고 주간</th><td>2026.12.18(금) ~ 2026.12.24(목)</td></tr>
+      <tr><th>담당 업무</th><td>안심클라우드 / 서비스운영</td></tr>
+      <tr><th>KPI 목표</th><td>안심클라우드 <b>MAU 60만 · DAU 2~4만</b> · 가입 완료 대비 주소록 백업 설정률 <b>80%</b></td></tr>
+    </tbody>
+  </table>
+
+  <!-- 1 -->
+  <h2 class="section-title">1. 안심클라우드 핵심 지표</h2>
+  <div class="insight"><div class="ttl">한 줄 요약 · 안심클라우드</div><ul>
+    <li><b>하루 이용자 감소</b> — 하루 평균 <b>4,660명</b>으로 전주(4,984명)보다 <b>6.5% 감소</b> · 목표(2만 명)의 23% 수준, 12월 누적 이용자 <b>117,702명</b>(목표 60만 명의 20%)</li>
+    <li><b>신규 가입 증가</b> — LGU+ <b>2,658 → 3,467건(+30.4%)</b>, SKT <b>1,293 → 1,824건(+41.1%)</b> · 해지보다 가입이 많아 유료 가입자 증가(LGU+ +1,226명, SKT +311명)</li>
+    <li><b>주소록 설정 비율 하락</b> — 가입 완료 고객 중 주소록까지 설정한 비율 <b>8.4% → 6.4%</b>(목표 <b>80%</b>) · 가입 완료는 3,968건 → 5,286건으로 늘었지만 설정한 사람은 333명 → 339명으로 비슷합니다</li>
+  </ul></div>
+
+  <h3 class="sub-title">외부가입 → 주소록 설정 퍼널</h3>
+  <div class="period-note">전전주 12.04(금)~12.09(수) · 전주 12.11(금)~12.16(수) · 이번주 12.18(금)~12.23(수) · 각 6일 · 가입 완료 · 토글 ON = 외부가입창 GA(auth_passcloud) 이벤트 수 · 가입 완료 화면 = 해당 페이지 활성 사용자 수 · 설정 = PASS_Cloud GA 사용자 수</div>
+  <div class="scroll"><table class="data"><colgroup><col style="width:29%"><col style="width:10%"><col style="width:10%"><col style="width:10%"><col style="width:15%"><col></colgroup><thead><tr><th>단계</th><th class="center">전전주<br><span style="font-weight:400">12.04~12.09</span></th><th class="center">전주<br><span style="font-weight:400">12.11~12.16</span></th><th class="center">이번주<br><span style="font-weight:400">12.18~12.23</span></th><th class="center">증감<br><span style="font-weight:400">(전주 대비)</span></th><th>단계별 전환율 (전전주 → 전주 → 이번주)</th></tr></thead><tbody><tr><td>① 가입 완료 <code>서비스가입성공</code></td><td class="center">6,987</td><td class="center">3,968</td><td class="center">5,286</td><td class="center diff-cell"><span class="diff-up">▲ 1,318 (+33.2%)</span></td><td class="note">외부가입창</td></tr><tr><td>② 가입 완료 화면 <code>/passcloud/landing.do</code></td><td class="center">3,478</td><td class="center">2,733</td><td class="center">3,070</td><td class="center diff-cell"><span class="diff-up">▲ 337 (+12.3%)</span></td><td class="note">①→② 49.8% → 68.9% → 58.1% · 사용자 수</td></tr><tr><td>③ 주소록 동기화 팝업 토글 ON <code>contacts_sync_on</code></td><td class="center">1,359</td><td class="center">1,256</td><td class="center">1,373</td><td class="center diff-cell"><span class="diff-up">▲ 117 (+9.3%)</span></td><td class="note">②→③ 39.1% → 46.0% → 44.7%</td></tr><tr class="hl"><td>④ ★ 주소록 백업 설정 완료 <code>pass_contacts_backup</code></td><td class="center">304</td><td class="center">333</td><td class="center">339</td><td class="center diff-cell"><span class="diff-up">▲ 6 (+1.8%)</span></td><td class="note">③→④ 22.4% → 26.5% → 24.7%</td></tr><tr class="hl"><td>가입 완료 대비 설정률 (①→④)</td><td class="center">4.4%</td><td class="center">8.4%</td><td class="center">6.4%</td><td class="center diff-cell"><span class="diff-down">▼ 2.0%p</span></td><td class="note">목표 80%</td></tr></tbody></table></div><h3 class="sub-title">일별 추이</h3>
+  <div class="period-note">12.18(금) ~ 12.24(목) · 주말(12.19 · 12.20) 포함 · 사용자 수는 GA 기준 · ★ = 목표 지표 · 12.24(목)는 집계 전</div>
+  <div class="scroll">
+  <table class="data wide">
+    <colgroup><col class="item" style="width:190px"><col><col><col><col><col><col><col><col></colgroup>
+    <thead><tr><th>항목</th><th class="center">일평균<br><span style="font-weight:400">(6일)</span></th><th class="center">12.18<br><span style="font-weight:400">(금)</span></th><th class="center">12.19<br><span style="font-weight:400">(토)</span></th><th class="center">12.20<br><span style="font-weight:400">(일)</span></th><th class="center">12.21<br><span style="font-weight:400">(월)</span></th><th class="center">12.22<br><span style="font-weight:400">(화)</span></th><th class="center">12.23<br><span style="font-weight:400">(수)</span></th><th class="center">12.24<br><span style="font-weight:400">(목)</span></th></tr></thead><tbody><tr class="hl"><td>안심클라우드 DAU (총 사용자)</td><td class="center">4,660</td><td class="center">5,024</td><td class="center">3,520</td><td class="center">3,221</td><td class="center">5,438</td><td class="center">5,500</td><td class="center">5,260</td><td class="center"><span class="muted">집계 중</span></td></tr><tr class="group"><td colspan="9">전환 · 핵심 이벤트 (GA 이벤트 사용자)</td></tr><tr class="hl"><td>★ 주소록 백업 설정 완료 <code>pass_contacts_backup</code></td><td class="center">56.5</td><td class="center">53</td><td class="center">36</td><td class="center">42</td><td class="center">49</td><td class="center">83</td><td class="center">76</td><td class="center"><span class="muted">집계 중</span></td></tr><tr><td>파일 업로드 완료 <code>file_upload</code></td><td class="center">528</td><td class="center">557</td><td class="center">387</td><td class="center">336</td><td class="center">631</td><td class="center">612</td><td class="center">642</td><td class="center"><span class="muted">집계 중</span></td></tr><tr><td>자동백업 설정 완료 <code>smart_backup_set</code></td><td class="center">1.2</td><td class="center">1</td><td class="center">1</td><td class="center">0</td><td class="center">2</td><td class="center">3</td><td class="center">0</td><td class="center"><span class="muted">집계 중</span></td></tr><tr><td>분실 감지 백업 설정 <code>loss_backup_set</code></td><td class="center">0.7</td><td class="center">0</td><td class="center">1</td><td class="center">0</td><td class="center">3</td><td class="center">0</td><td class="center">0</td><td class="center"><span class="muted">집계 중</span></td></tr><tr><td>통합 클라우드 연결 <code>external_cloud_connect</code></td><td class="center">18</td><td class="center">19</td><td class="center">14</td><td class="center">7</td><td class="center">23</td><td class="center">19</td><td class="center">27</td><td class="center"><span class="muted">집계 중</span></td></tr><tr><td>공유 완료 <code>file_share_request</code></td><td class="center">22</td><td class="center">12</td><td class="center">11</td><td class="center">12</td><td class="center">29</td><td class="center">26</td><td class="center">45</td><td class="center"><span class="muted">집계 중</span></td></tr><tr class="group"><td colspan="9">유료 가입 · 해지 (오션관리자)</td></tr><tr><td>LGU+ 당일 유료가입</td><td class="center">578</td><td class="center">453</td><td class="center">401</td><td class="center">503</td><td class="center">585</td><td class="center">925</td><td class="center">600</td><td class="center"><span class="muted">집계 중</span></td></tr><tr><td>└ LGU+ 해지 (당일+지연)</td><td class="center">374</td><td class="center">416</td><td class="center">245</td><td class="center">191</td><td class="center">448</td><td class="center">508</td><td class="center">433</td><td class="center"><span class="muted">집계 중</span></td></tr><tr><td>└ LGU+ 순증</td><td class="center">204</td><td class="center">37</td><td class="center">156</td><td class="center">312</td><td class="center">137</td><td class="center">417</td><td class="center">167</td><td class="center"><span class="muted">집계 중</span></td></tr><tr><td>LGU+ 유료 누적</td><td class="center">—</td><td class="center">34,001</td><td class="center">34,157</td><td class="center">34,469</td><td class="center">34,606</td><td class="center">35,023</td><td class="center">35,190</td><td class="center"><span class="muted">집계 중</span></td></tr><tr><td>SKT 당일 유료가입</td><td class="center">304</td><td class="center">269</td><td class="center">207</td><td class="center">245</td><td class="center">299</td><td class="center">438</td><td class="center">366</td><td class="center"><span class="muted">집계 중</span></td></tr><tr><td>└ SKT 해지 (당일+지연)</td><td class="center">252</td><td class="center">275</td><td class="center">124</td><td class="center">109</td><td class="center">301</td><td class="center">375</td><td class="center">329</td><td class="center"><span class="muted">집계 중</span></td></tr><tr><td>└ SKT 순증</td><td class="center">52</td><td class="center">-6</td><td class="center">83</td><td class="center">136</td><td class="center">-2</td><td class="center">63</td><td class="center">37</td><td class="center"><span class="muted">집계 중</span></td></tr><tr><td>SKT 유료 누적</td><td class="center">—</td><td class="center">26,005</td><td class="center">26,088</td><td class="center">26,224</td><td class="center">26,222</td><td class="center">26,285</td><td class="center">26,322</td><td class="center"><span class="muted">집계 중</span></td></tr></tbody></table></div><p class="foot-note">12.24(목)는 GA · 오션관리자 집계 전이라 비워 두었고, 비교는 12.18~12.23 6일 기준(전주도 같은 6일)입니다. DAU 12.18 · 12.21~12.23은 일일 업무 보고 시트 값, 12.19 · 12.20은 GA에서 집계했습니다.</p><h3 class="sub-title">주간 비교: 사용자 · 이벤트 · 가입</h3><div class="period-note">전주 12.11(금)~12.16(수) vs 이번주 12.18(금)~12.23(수) · 양주 모두 주말 포함 6일 · 일별 값의 합계</div><div class="scroll"><table class="data"><colgroup><col style="width:27%"><col style="width:11%"><col style="width:11%"><col style="width:15%"><col></colgroup><thead><tr><th>항목</th><th class="center">전주 (6일)</th><th class="center">이번주 (6일)</th><th class="center">증감</th><th>비고</th></tr></thead><tbody><tr><td>DAU 합계 (일별 총 사용자)</td><td class="center">29,905</td><td class="center">27,963</td><td class="center diff-cell"><span class="diff-down">▼ 1,942 (-6.5%)</span></td><td class="note">일평균 4,984 → 4,660</td></tr><tr class="hl"><td>★ 주소록 백업 설정 완료</td><td class="center">333</td><td class="center">339</td><td class="center diff-cell"><span class="diff-up">▲ 6 (+1.8%)</span></td><td class="note"></td></tr><tr><td>파일 업로드 완료</td><td class="center">3,365</td><td class="center">3,165</td><td class="center diff-cell"><span class="diff-down">▼ 200 (-5.9%)</span></td><td class="note"></td></tr><tr><td>자동백업 설정 완료</td><td class="center">4</td><td class="center">7</td><td class="center diff-cell"><span class="diff-up">▲ 3 (+75.0%)</span></td><td class="note"></td></tr><tr><td>분실 감지 백업 설정</td><td class="center">0</td><td class="center">4</td><td class="center diff-cell"><span class="diff-up">▲ 4 (신규)</span></td><td class="note"></td></tr><tr><td>통합 클라우드 연결</td><td class="center">98</td><td class="center">109</td><td class="center diff-cell"><span class="diff-up">▲ 11 (+11.2%)</span></td><td class="note"></td></tr><tr><td>공유 완료</td><td class="center">94</td><td class="center">135</td><td class="center diff-cell"><span class="diff-up">▲ 41 (+43.6%)</span></td><td class="note"></td></tr><tr><td>LGU+ 당일 유료가입</td><td class="center">2,658</td><td class="center">3,467</td><td class="center diff-cell"><span class="diff-up">▲ 809 (+30.4%)</span></td><td class="note">순증 338 → 1,226명 · 누적 34,033 → 35,190</td></tr><tr><td>SKT 당일 유료가입</td><td class="center">1,293</td><td class="center">1,824</td><td class="center diff-cell"><span class="diff-up">▲ 531 (+41.1%)</span></td><td class="note">순증 -129 → 311명 · 누적 26,092 → 26,322</td></tr></tbody></table></div><h3 class="sub-title">페이지 및 경로: 전체 화면 방문 (조회수)</h3><div class="period-note">전주 12.11(금)~12.16(수) vs 이번주 12.18(금)~12.23(수) · 6일 · 조회수 상위 화면</div><div class="scroll"><table class="data"><colgroup><col style="width:27%"><col style="width:11%"><col style="width:11%"><col style="width:15%"><col></colgroup><thead><tr><th>화면</th><th class="center">전주 (6일)</th><th class="center">이번주 (6일)</th><th class="center">증감</th><th>비고</th></tr></thead><tbody><tr><td>PASS 가입 소개 (/view/upass/upassfreejoinintro)</td><td class="center">22,921</td><td class="center">20,551</td><td class="center diff-cell"><span class="diff-down">▼ 2,370 (-10.3%)</span></td><td class="note"></td></tr><tr><td>홈 (/view/home)</td><td class="center">7,362</td><td class="center">8,098</td><td class="center diff-cell"><span class="diff-up">▲ 736 (+10.0%)</span></td><td class="note"></td></tr><tr class="hl"><td>★ 업로드 (/view/cloud/passupload)</td><td class="center">6,149</td><td class="center">6,143</td><td class="center diff-cell"><span class="diff-down">▼ 6 (-0.1%)</span></td><td class="note"></td></tr><tr><td>클라우드 목록 (/view/cloud/webhard)</td><td class="center">5,176</td><td class="center">4,207</td><td class="center diff-cell"><span class="diff-down">▼ 969 (-18.7%)</span></td><td class="note"></td></tr><tr><td>해지 (/view/web/bye)</td><td class="center">1,844</td><td class="center">1,762</td><td class="center diff-cell"><span class="diff-down">▼ 82 (-4.4%)</span></td><td class="note"></td></tr><tr><td>가입 소개 (/view/upass/UpassJoinIntro)</td><td class="center">1,275</td><td class="center">1,612</td><td class="center diff-cell"><span class="diff-up">▲ 337 (+26.4%)</span></td><td class="note"></td></tr><tr><td>환불 (/view/web/refund)</td><td class="center">388</td><td class="center">433</td><td class="center diff-cell"><span class="diff-up">▲ 45 (+11.6%)</span></td><td class="note"></td></tr><tr><td>마이페이지 (/view/mypage)</td><td class="center">393</td><td class="center">439</td><td class="center diff-cell"><span class="diff-up">▲ 46 (+11.7%)</span></td><td class="note"></td></tr><tr><td>주소록 설정 (/view/setting/contacts)</td><td class="center">404</td><td class="center">419</td><td class="center diff-cell"><span class="diff-up">▲ 15 (+3.7%)</span></td><td class="note"></td></tr><tr><td>설정 (/view/setting)</td><td class="center">252</td><td class="center">294</td><td class="center diff-cell"><span class="diff-up">▲ 42 (+16.7%)</span></td><td class="note"></td></tr><tr><td>공유 내역 (/view/share)</td><td class="center">244</td><td class="center">242</td><td class="center diff-cell"><span class="diff-down">▼ 2 (-0.8%)</span></td><td class="note"></td></tr></tbody></table></div><hr class="divider"><!-- 2 -->
+  <h2 class="section-title">2. 업무 시간 배분</h2>
+  <div class="period-note">12.18(금) ~ 12.24(목) · 근무 5일(40시간) · JIRA · 일일 업무 보고 기록 기준 추정</div>
+  <table class="data">
+    <colgroup><col style="width:22%"><col style="width:12%"><col style="width:10%"><col></colgroup>
+    <thead><tr><th>구분</th><th class="center">시간</th><th class="center">비중</th><th>주요 업무</th></tr></thead>
+    <tbody>
+      <tr><td>서비스 개선 (스프린트)</td><td class="center">18시간</td><td class="center">45.0%</td><td>공동 프로모션 기획 · 외부가입창 주간개선기획안 · 12월 배포 상용 QA · 자동 저장 기능 분석 · 특약 보험(DB손해보험)</td></tr>
+      <tr><td>서비스 구축 (프로젝트)</td><td class="center">0시간</td><td class="center">0.0%</td><td>—</td></tr>
+      <tr><td>서비스 운영</td><td class="center">16시간</td><td class="center">40.0%</td><td>IA 구조도 · 정책 현행화(안심클라우드) · 관리자 페이지 사용 이력 검토 · 클라우드 공유 취소 정책 문의 · 월간 문자 · 운영 요청</td></tr>
+      <tr><td>사내 업무</td><td class="center">6시간</td><td class="center">15.0%</td><td>주간보고 · 일일 업무 보고</td></tr>
+      <tr><td>합계</td><td class="center">40시간</td><td class="center">100%</td><td>연차 없음</td></tr>
+    </tbody>
+  </table>
+</div>
+</body>
+</html>
